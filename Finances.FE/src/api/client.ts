@@ -1,6 +1,8 @@
 import type {Category, Expense, NewExpense, PatchExpense} from "@/utils/types.ts";
 import {getToken} from "@clerk/react";
 
+const API_URL = import.meta.env.VITE_API_URL ?? "";
+
 async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
     const res = await fetch(url, options)
     if (!res.ok) throw new Error(`Request failed: ${res.status}`)
@@ -11,7 +13,7 @@ export const getUserExpenses = async () => {
     const token = await getToken();
     if (!token) throw new Error("Not signed in")
     return fetchJson<Expense[]>(
-        `/api/finances`, {
+        `${API_URL}/api/finances`, {
             headers: {Authorization: `Bearer ${token}`}
         }
     )
@@ -22,7 +24,7 @@ export const getCategories = async () => {
     if (!token) throw new Error("Not signed in")
     
     return fetchJson<Category[]>(
-        `/api/finances/categories`, {
+        `${API_URL}/api/finances/categories`, {
             headers: {Authorization: `Bearer ${token}`}
         }
     )
@@ -34,7 +36,7 @@ export const postNewExpense = async (expense: NewExpense) => {
     if (!token) throw new Error("Not signed in")
 
     return fetchJson<Expense>(
-        '/api/finances', {
+        `${API_URL}/api/finances`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
@@ -49,7 +51,7 @@ export const deleteExpense = async (id: number) => {
     if (!token) throw new Error("Not signed in")
 
     return fetchJson<void>(
-        `/api/finances/${id}`, {
+        `${API_URL}/api/finances/${id}`, {
             method: 'DELETE',
             headers: {Authorization: `Bearer ${token}`}
         },
@@ -62,7 +64,7 @@ export const updateExpense = async ({id, ...changes}: PatchExpense) => {
     if (!token) throw new Error("Not signed in")
 
     return fetchJson<Expense>(
-        `/api/finances/${id}`, {
+        `${API_URL}/api/finances/${id}`, {
             method: "PUT",
             headers: {
                 'Content-Type': 'application/json',
