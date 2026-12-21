@@ -110,9 +110,11 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
                         <Input
                             id="expense-name"
                             value={name}
+                            maxLength={50}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Weekly shop"
                         />
+                        <p className="text-right text-xs text-muted-foreground">{name.length}/50</p>
                         {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
                     </div>
 
@@ -210,10 +212,12 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
                         <Textarea
                             id="expense-description"
                             value={description}
+                            maxLength={200}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Optional notes"
-                            rows={3}
+                            rows={2}
                         />
+                        <p className="text-right text-xs text-muted-foreground">{description.length}/200</p>
                     </div>
 
                     <DialogFooter>
