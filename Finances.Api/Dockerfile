@@ -3,6 +3,7 @@ WORKDIR /src
 COPY *.csproj ./
 RUN dotnet restore
 COPY . .
+RUN ls Migrations
 RUN dotnet publish -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
