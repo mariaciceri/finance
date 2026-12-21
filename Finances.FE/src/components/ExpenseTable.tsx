@@ -15,7 +15,8 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-import {GROUP_ID_BY_CATEGORY} from "@/utils/mockCategories.ts"
+import {useCategories} from "@/hooks/useCategories"
+import {GROUP_CSS_ID} from "@/utils/categoryColors"
 import type {Expense} from "@/utils/types.ts";
 import {format, parseISO} from "date-fns";
 
@@ -26,7 +27,10 @@ export function formatMoney(value: number) {
 }
 
 export function CategoryBadge({category}: { category: string }) {
-    const groupId = GROUP_ID_BY_CATEGORY[category] ?? "other"
+    const {data: categories} = useCategories()
+    const groupName = categories?.find((c) => c.name === category)?.groupName
+    const groupId = (groupName && GROUP_CSS_ID[groupName]) ?? "other"
+    
     return (
         <Badge
             variant="outline"
