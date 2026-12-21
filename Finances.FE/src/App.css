@@ -1,0 +1,81 @@
+/*
+  Pastel colors for the category badges.
+  Change the two values (background + text) for any group and every badge updates.
+  Each group has one color, and all its detailed categories use it.
+*/
+:root {
+    --cat-groceries-bg: #d9f2d4;
+    --cat-groceries-fg: #2f5d2a;
+
+    --cat-dining-bg: #ffe0cc;
+    --cat-dining-fg: #7a3b12;
+
+    --cat-transport-bg: #d4e6fa;
+    --cat-transport-fg: #1f4a78;
+
+    --cat-shopping-bg: #f6d9ef;
+    --cat-shopping-fg: #7a2a69;
+
+    --cat-bills-bg: #fdf1b8;
+    --cat-bills-fg: #6b5a0a;
+
+    --cat-health-bg: #cdf0ec;
+    --cat-health-fg: #13625a;
+
+    --cat-entertainment-bg: #e3dafa;
+    --cat-entertainment-fg: #4a3a8a;
+
+    --cat-travel-bg: #ffd6d9;
+    --cat-travel-fg: #8a2a32;
+
+    --cat-other-bg: #e6e6e6;
+    --cat-other-fg: #444444;
+}
+
+/* Dark mode: softer, darker versions. Delete this block if you do not use dark mode. */
+.dark {
+    --cat-groceries-bg: #29402a;  --cat-groceries-fg: #c4e8bf;
+    --cat-dining-bg: #4a3020;     --cat-dining-fg: #ffd2b3;
+    --cat-transport-bg: #243a52;  --cat-transport-fg: #bcd8f5;
+    --cat-shopping-bg: #4a2a44;   --cat-shopping-fg: #f2c9e8;
+    --cat-bills-bg: #4a4220;      --cat-bills-fg: #f5e69a;
+    --cat-health-bg: #1f4440;     --cat-health-fg: #b5e8e2;
+    --cat-entertainment-bg: #38305a; --cat-entertainment-fg: #d6cbf5;
+    --cat-travel-bg: #542a2e;     --cat-travel-fg: #ffc4c8;
+    --cat-other-bg: #3a3a3a;      --cat-other-fg: #d4d4d4;
+}
+
+/* Double class on purpose: it wins over the Badge's own styles. */
+.cat-badge.cat-groceries      { background-color: var(--cat-groceries-bg);      color: var(--cat-groceries-fg); }
+.cat-badge.cat-dining         { background-color: var(--cat-dining-bg);         color: var(--cat-dining-fg); }
+.cat-badge.cat-transport      { background-color: var(--cat-transport-bg);      color: var(--cat-transport-fg); }
+.cat-badge.cat-shopping       { background-color: var(--cat-shopping-bg);       color: var(--cat-shopping-fg); }
+.cat-badge.cat-bills          { background-color: var(--cat-bills-bg);          color: var(--cat-bills-fg); }
+.cat-badge.cat-health         { background-color: var(--cat-health-bg);         color: var(--cat-health-fg); }
+.cat-badge.cat-entertainment  { background-color: var(--cat-entertainment-bg);  color: var(--cat-entertainment-fg); }
+.cat-badge.cat-travel         { background-color: var(--cat-travel-bg);         color: var(--cat-travel-fg); }
+.cat-badge.cat-other          { background-color: var(--cat-other-bg);          color: var(--cat-other-fg); }
+
+
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 45s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+}
