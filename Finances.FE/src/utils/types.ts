@@ -1,0 +1,31 @@
+export interface Expense {
+    id: string
+    name: string
+    amount: number
+    description: string
+    date: string
+    category: string
+}
+
+export interface NewExpense {
+    name: string
+    amount: number
+    description: string
+    date: string
+    categoryId: number
+}
+
+export interface Category {
+    id: number
+    name: string
+    groupName: string
+}
+
+export interface PatchExpense {
+    id: number
+    name: string
+    amount: number
+    description: string
+    date: string
+    categoryId: number
+}
