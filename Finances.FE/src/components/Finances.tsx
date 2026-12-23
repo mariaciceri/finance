@@ -23,6 +23,7 @@ import {
     DialogTitle
 } from "@/components/ui/dialog";
 import {toast} from "@/components/ui/toast"
+import {ReportSummary} from "@/components/ReportSummary.tsx";
 
 const sum = (items: Expense[]) => items.reduce((total, e) => total + e.amount, 0);
 
@@ -30,7 +31,7 @@ export default function Finances() {
     const {user} = useUser();
     const {userId} = useAuth();
     const {data: expenses} = useExpenses(userId ?? null);
-    const addExpense = useAddExpense(userId ?? null);
+        const addExpense = useAddExpense(userId ?? null);
     const deleteExpense = useDeleteExpense(userId ?? null);
     const updateExpense = useUpdateExpense(userId ?? null);
 
@@ -102,7 +103,8 @@ export default function Finances() {
         });
         request
             .then(() => setExpenseToDelete(null))
-            .catch(() => {});
+            .catch(() => {
+            });
     }
 
     return (
@@ -120,6 +122,8 @@ export default function Finances() {
                     Add expense
                 </Button>
             </header>
+
+            <ReportSummary/>
 
             <section className="space-y-3">
                 <div className="flex items-baseline justify-between">
