@@ -9,15 +9,15 @@ namespace Finances.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public class FinancesController(IExpensesRepository context) : ControllerBase
+public class FinancesController(IExpensesRepository repository) : ControllerBase
 {
-   private readonly IExpensesRepository _context = context;
+   private readonly IExpensesRepository _repository = repository;
    
    [HttpGet]
-   public async Task<IActionResult> GetExpenses()
+   public async Task<IActionResult> GetExpenses(DateTime? from, DateTime? to)
    {
       var userId = User.FindFirst("sub")?.Value;
-      var expenses = await _context.GetExpenses(userId!);
+      var expenses = await _repository.GetExpenses(userId!, from, to);
       var response = expenses.Select(MapToExpenseResponse);
       return Ok(response);
    }
@@ -25,14 +25,14 @@ public class FinancesController(IExpensesRepository context) : ControllerBase
    [HttpPost]
    public async Task<IActionResult> AddExpenseRequest(AddExpenseRequest request)
    {
-      var category = await _context.CategoryExists(request.CategoryId);
+      var category = await _repository.CategoryExists(request.CategoryId);
       if (category == null) return BadRequest("Category not found");
 
       var userId = User.FindFirst("sub")?.Value;
       var newExpense = MapToExpense(request, userId!);
       newExpense.Category = category;
       
-      var response = await _context.AddExpense(newExpense);
+      var response = await _repository.AddExpense(newExpense);
       return StatusCode(201, response);
    }
 
@@ -41,14 +41,14 @@ public class FinancesController(IExpensesRepository context) : ControllerBase
    {
       var userId = User.FindFirst("sub")?.Value;
       
-      bool isDeleted = await _context.DeleteExpense(id, userId);
+      bool isDeleted = await _repository.DeleteExpense(id, userId);
       return isDeleted ? NoContent() : NotFound();
    }
    
    [HttpGet("categories")]
    public async Task<IActionResult> GetCategories()
    {
-      var categories = await _context.GetCategories();
+      var categories = await _repository.GetCategories();
       var response = categories.Select(MapToCategoryResponse);
       return Ok(response);
    }
@@ -58,7 +58,7 @@ public class FinancesController(IExpensesRepository context) : ControllerBase
    {
       var userId = User.FindFirst("sub")?.Value;
       
-      var response = await _context.UpdateExpense(id, userId, request);
+      var response = await _repository.UpdateExpense(id, userId, request);
       return StatusCode(200, response);
    }
 }
