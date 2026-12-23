@@ -12,6 +12,7 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet";
 import {Link} from "@tanstack/react-router";
+import {UserAvatar} from "@/components/UserAvatar.tsx";
 
 function UserMenu() {
     const {user} = useUser();
@@ -30,9 +31,7 @@ function UserMenu() {
                     className="rounded-full"
                     aria-label="Open account menu"
                 >
-                    <Avatar>
-                        <AvatarImage src={user.imageUrl} alt={displayName}/>
-                    </Avatar>
+                    <UserAvatar />
                 </p>
             </SheetTrigger>
 
