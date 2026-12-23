@@ -57,7 +57,7 @@ public class ReportService(IExpensesRepository repository)
             .ToList();
     }
 
-    private static List<LastTwoMonthsSummary> GetLastTwoMonths(List<Expense> expenses)
+    private static List<MonthSummary> GetLastTwoMonths(List<Expense> expenses)
     {
         var now = DateTime.UtcNow;
         var thisMonth = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
@@ -66,7 +66,7 @@ public class ReportService(IExpensesRepository repository)
         return expenses
             .Where(e => e.Date >= monthBefore && e.Date < thisMonth)
             .GroupBy(e => new { Group = e.Category.Group.Name, e.Date.Month })
-            .Select(g => new LastTwoMonthsSummary(
+            .Select(g => new MonthSummary(
                 g.Key.Group,
                 g.Key.Month,
                 g.Sum(e => e.Amount)))
