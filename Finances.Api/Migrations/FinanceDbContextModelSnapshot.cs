@@ -437,6 +437,9 @@ namespace Finances.Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<int?>("RecurringExpenseId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -449,6 +452,9 @@ namespace Finances.Api.Migrations
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("RecurringExpenseId", "Date")
+                        .IsUnique();
 
                     b.ToTable("Expenses");
                 });
@@ -528,6 +534,45 @@ namespace Finances.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Finances.Api.Models.RecurringExpense", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("DayOfMonth")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("LastAddedMonth")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("RecurringExpenses");
+                });
+
             modelBuilder.Entity("Finances.Api.Models.Category", b =>
                 {
                     b.HasOne("Finances.Api.Models.CategoryGroup", "Group")
@@ -546,6 +591,11 @@ namespace Finances.Api.Migrations
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Finances.Api.Models.RecurringExpense", null)
+                        .WithMany()
+                        .HasForeignKey("RecurringExpenseId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Finances.Api.Models.AppUser", "User")
                         .WithMany("Expenses")
@@ -575,6 +625,17 @@ namespace Finances.Api.Migrations
                     b.Navigation("AppUser");
 
                     b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("Finances.Api.Models.RecurringExpense", b =>
+                {
+                    b.HasOne("Finances.Api.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Finances.Api.Models.AppUser", b =>
