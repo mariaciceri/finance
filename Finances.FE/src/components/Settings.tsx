@@ -3,7 +3,6 @@ import {Link} from "@tanstack/react-router";
 import {useUser} from "@clerk/react";
 
 import {Button} from "@/components/ui/button";
-import {Avatar, AvatarImage} from "@/components/ui/avatar";
 import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 
@@ -13,8 +12,11 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {toast} from "@/components/ui/toast";
+import {UserAvatar} from "@/components/UserAvatar.tsx";
+import {useProfileStyle} from "@/hooks/useThisMonthProfile.ts";
 
 function SettingsForm() {
+    const { data: profileData } = useProfileStyle();
     const {user} = useUser();
 
     const [firstName, setFirstName] = useState(user?.firstName ?? "");
@@ -56,11 +58,9 @@ function SettingsForm() {
     return (
         <form onSubmit={handleSave} className="space-y-6">
             <div className="flex items-center gap-4">
-                <Avatar className="size-20">
-                    <AvatarImage src={user.imageUrl} alt="Your profile picture"/>
-                </Avatar>
+                <UserAvatar className="size-24" />
                 <p className="text-sm text-muted-foreground">
-                    Expending style: To be defined
+                    Spending style: {profileData?.name}
                 </p>
             </div>
 
