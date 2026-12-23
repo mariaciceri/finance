@@ -18,4 +18,5 @@ public class Expense
     public AppUser? User { get; set; }
     public int CategoryId { get; set; }
     public Category? Category { get; set; }
+    public int? RecurringExpenseId { get; set; }
 }
