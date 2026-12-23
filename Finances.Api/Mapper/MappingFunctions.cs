@@ -19,7 +19,7 @@ public static class MappingFunctions
         expense.UserId = userId;
         return expense;
     }
-    
+
     public static Expense MapToExpense(UpdateExpenseRequest request, string userId)
     {
         var expense = request.Adapt<Expense>();
@@ -32,5 +32,13 @@ public static class MappingFunctions
         var categoryResponse = category.Adapt<CategoryResponse>();
         categoryResponse = categoryResponse with { GroupName = category.Group.Name };
         return categoryResponse;
+    }
+
+    public static ClassificationResponse MapToClassificationResponse(Expense expense)
+    {
+        return new ClassificationResponse(
+            Amount: expense.Amount,
+            CategoryName: expense.Category.Group.Name
+        );
     }
 }
