@@ -9,11 +9,14 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> opts) : DbConte
     public DbSet<Category> Categories { get; set; }
     public DbSet<CategoryGroup> CategoryGroups { get; set; }
     public DbSet<AppUser> AppUsers { get; set; }
+    public DbSet<MonthlyProfile> MonthlyProfiles { get; set; }
+    public DbSet<Profile> Profiles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         SeedCategories(modelBuilder);
+        SeedProfile(modelBuilder);
     }
 
     private static void SeedCategories(ModelBuilder modelBuilder)
@@ -68,5 +71,23 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> opts) : DbConte
 
         modelBuilder.Entity<CategoryGroup>().HasData(groups);
         modelBuilder.Entity<Category>().HasData(categories);
+    }
+
+    private static void SeedProfile(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Profile>().Property(p => p.Id).ValueGeneratedNever();
+
+        modelBuilder.Entity<Profile>().HasData(
+            new Profile { Id = 0, Name = "Well regulated Spender" },
+            new Profile { Id = 1, Name = "Too many bills" },
+            new Profile { Id = 2, Name = "Exquisite Taste" },
+            new Profile { Id = 3, Name = "Lets getting moving" },
+            new Profile { Id = 4, Name = "Shopping makes me snacky" },
+            new Profile { Id = 5, Name = "To be determined" }
+        );
+
+        modelBuilder.Entity<MonthlyProfile>()
+            .HasIndex(m => new { m.AppUserId, m.Month })
+            .IsUnique();
     }
 }
