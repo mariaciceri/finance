@@ -13,4 +13,10 @@ public interface IExpensesRepository
     Task<ExpenseResponse?> UpdateExpense(int id, string userId, UpdateExpenseRequest updateRequest);
     Task<MonthlyProfileInfo> SaveUserProfile(string userId, int profileId, DateOnly month);
     Task<MonthlyProfile?> GetProfile(string userId, DateOnly month);
+    Task AddDueExpenses(string userId);
+    Task<List<RecurringExpense>> GetRecurringAsync(string userId);
+    Task<RecurringExpense?> CreateRecurringAsync(RecurringExpenseRequest request, string userId);
+    Task<RecurringExpense?> UpdateRecurringAsync(int id, RecurringExpenseRequest request, string userId);
+    Task<bool> DeleteRecurringAsync(int id, string userId);
+
 }
