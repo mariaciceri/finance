@@ -25,8 +25,7 @@ namespace Finances.Api.Migrations
             modelBuilder.Entity("Finances.Api.Models.AppUser", b =>
                 {
                     b.Property<string>("Id")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
@@ -443,7 +442,7 @@ namespace Finances.Api.Migrations
 
                     b.Property<string>("UserId")
                         .IsRequired()
-                        .HasColumnType("character varying(100)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -452,6 +451,81 @@ namespace Finances.Api.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Expenses");
+                });
+
+            modelBuilder.Entity("Finances.Api.Models.MonthlyProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateOnly>("Month")
+                        .HasColumnType("date");
+
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProfileId");
+
+                    b.HasIndex("AppUserId", "Month")
+                        .IsUnique();
+
+                    b.ToTable("MonthlyProfiles");
+                });
+
+            modelBuilder.Entity("Finances.Api.Models.Profile", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Profiles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 0,
+                            Name = "Well regulated Spender"
+                        },
+                        new
+                        {
+                            Id = 1,
+                            Name = "Too many bills"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Exquisite Taste"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Lets getting moving"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Shopping makes me snacky"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "To be determined"
+                        });
                 });
 
             modelBuilder.Entity("Finances.Api.Models.Category", b =>
@@ -484,9 +558,30 @@ namespace Finances.Api.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Finances.Api.Models.MonthlyProfile", b =>
+                {
+                    b.HasOne("Finances.Api.Models.AppUser", "AppUser")
+                        .WithMany("MonthlyProfiles")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Finances.Api.Models.Profile", "Profile")
+                        .WithMany()
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("Profile");
+                });
+
             modelBuilder.Entity("Finances.Api.Models.AppUser", b =>
                 {
                     b.Navigation("Expenses");
+
+                    b.Navigation("MonthlyProfiles");
                 });
 
             modelBuilder.Entity("Finances.Api.Models.CategoryGroup", b =>
