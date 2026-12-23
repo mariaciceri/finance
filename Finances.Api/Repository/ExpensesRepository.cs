@@ -1,6 +1,7 @@
 using Finances.Api.Data;
 using Finances.Api.Dtos;
 using Finances.Api.Models;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 using static Finances.Api.Mapper.MappingFunctions;
 
@@ -114,4 +115,84 @@ public class ExpensesRepository(FinanceDbContext context) : IExpensesRepository
             .Include(m => m.Profile)
             .FirstOrDefaultAsync(m => m.AppUserId == userId && m.Month == month);
     }
+    
+    public async Task AddDueExpenses(string userId)
+    {
+        var today = DateTime.UtcNow.Date;
+        var thisMonth = FirstOfMonth(today);
+
+        var templates = await _dbContext.RecurringExpenses
+            .Where(r => r.UserId == userId)
+            .ToListAsync();
+
+        foreach (var t in templates)
+        {
+            var month = t.LastAddedMonth?.AddMonths(1) ?? FirstOfMonth(t.CreatedAt);
+
+            while (month <= thisMonth)
+            {
+                var day = Math.Min(t.DayOfMonth, DateTime.DaysInMonth(month.Year, month.Month));
+                var date = month.AddDays(day - 1);
+                if (date > today) break;
+
+                _dbContext.Expenses.Add(new Expense
+                {
+                    Name = t.Name,
+                    Description = "Recurring expense",
+                    Amount = t.Amount,
+                    Date = date,
+                    UserId = userId,
+                    CategoryId = t.CategoryId,
+                    RecurringExpenseId = t.Id
+                });
+
+                t.LastAddedMonth = month;
+                month = month.AddMonths(1);
+            }
+        }
+
+        await _dbContext.SaveChangesAsync();
+    }
+
+    private static DateTime FirstOfMonth(DateTime d) =>
+        new(d.Year, d.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+    
+    public Task<List<RecurringExpense>> GetRecurringAsync(string userId) =>
+        _dbContext.RecurringExpenses.Where(r => r.UserId == userId).ToListAsync();
+
+    public async Task<RecurringExpense?> CreateRecurringAsync(RecurringExpenseRequest request, string userId)
+    {
+        if (await CategoryExists(request.CategoryId) is null) return null;
+
+        var item = request.Adapt<RecurringExpense>();
+        item.UserId = userId;
+
+        _dbContext.RecurringExpenses.Add(item);
+        await _dbContext.SaveChangesAsync();
+        return item;
+    }
+
+    public async Task<RecurringExpense?> UpdateRecurringAsync(int id, RecurringExpenseRequest request, string userId)
+    {
+        var item = await GetRecurringByIdAsync(id, userId);
+        if (item is null || await CategoryExists(request.CategoryId) is null) return null;
+
+        request.Adapt(item);
+        await _dbContext.SaveChangesAsync();
+        return item;
+    }
+
+    public async Task<bool> DeleteRecurringAsync(int id, string userId)
+    {
+        var item = await GetRecurringByIdAsync(id, userId);
+        if (item is null) return false;
+
+        _dbContext.RecurringExpenses.Remove(item);
+        await _dbContext.SaveChangesAsync();
+        return true;
+    }
+
+    private Task<RecurringExpense?> GetRecurringByIdAsync(int id, string userId) =>
+        _dbContext.RecurringExpenses.FirstOrDefaultAsync(r => r.Id == id && r.UserId == userId);
+
 }
