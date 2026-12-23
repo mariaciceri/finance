@@ -17,6 +17,7 @@ public class FinancesController(IExpensesRepository repository) : ControllerBase
    public async Task<IActionResult> GetExpenses(DateTime? from, DateTime? to)
    {
       var userId = User.FindFirst("sub")?.Value;
+      await repository.AddDueExpenses(userId!); 
       var expenses = await _repository.GetExpenses(userId!, from, to);
       var response = expenses.Select(MapToExpenseResponse);
       return Ok(response);
