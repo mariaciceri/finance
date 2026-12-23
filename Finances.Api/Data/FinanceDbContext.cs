@@ -11,12 +11,14 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> opts) : DbConte
     public DbSet<AppUser> AppUsers { get; set; }
     public DbSet<MonthlyProfile> MonthlyProfiles { get; set; }
     public DbSet<Profile> Profiles { get; set; }
+    public DbSet<RecurringExpense> RecurringExpenses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         SeedCategories(modelBuilder);
         SeedProfile(modelBuilder);
+        RecurringExpensesBuilder(modelBuilder);
     }
 
     private static void SeedCategories(ModelBuilder modelBuilder)
@@ -89,5 +91,18 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> opts) : DbConte
         modelBuilder.Entity<MonthlyProfile>()
             .HasIndex(m => new { m.AppUserId, m.Month })
             .IsUnique();
+    }
+
+    private static void RecurringExpensesBuilder(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Expense>()
+            .HasOne<RecurringExpense>()
+            .WithMany()
+            .HasForeignKey(e => e.RecurringExpenseId)
+            .OnDelete(DeleteBehavior.SetNull); // deleting a template keeps old expenses
+
+        modelBuilder.Entity<Expense>()
+            .HasIndex(e => new { e.RecurringExpenseId, e.Date })
+            .IsUnique(); // blocks doubles if two requests run at once
     }
 }
