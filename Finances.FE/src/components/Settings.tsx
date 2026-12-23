@@ -14,9 +14,10 @@ import {
 import {toast} from "@/components/ui/toast";
 import {UserAvatar} from "@/components/UserAvatar.tsx";
 import {useProfileStyle} from "@/hooks/useThisMonthProfile.ts";
+import {RecurringExpenses} from "@/components/RecurringExpenses.tsx";
 
 function SettingsForm() {
-    const { data: profileData } = useProfileStyle();
+    const {data: profileData} = useProfileStyle();
     const {user} = useUser();
 
     const [firstName, setFirstName] = useState(user?.firstName ?? "");
@@ -58,7 +59,7 @@ function SettingsForm() {
     return (
         <form onSubmit={handleSave} className="space-y-6">
             <div className="flex items-center gap-4">
-                <UserAvatar className="size-24" />
+                <UserAvatar className="size-24"/>
                 <p className="text-sm text-muted-foreground">
                     Spending style: {profileData?.name}
                 </p>
@@ -124,7 +125,12 @@ export default function Settings() {
                     Please sign in to see your settings.
                 </p>
             )}
-            {isLoaded && isSignedIn && <SettingsForm/>}
+            {isLoaded && isSignedIn &&
+                <>
+                    <SettingsForm/>
+                    <RecurringExpenses/>
+                </>
+            }
         </main>
     );
 }
