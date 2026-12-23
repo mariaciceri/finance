@@ -10,12 +10,26 @@ public class ExpensesRepository(FinanceDbContext context) : IExpensesRepository
 {
     private readonly FinanceDbContext _dbContext = context;
 
-    public Task<List<Expense>> GetExpenses(string userId)
-                                                                                                                                                                                                                                              {
-        return _dbContext.Expenses
+    public Task<List<Expense>> GetExpenses(string userId, DateTime? from, DateTime? to)
+    {
+        var query = _dbContext.Expenses
             .Include(c => c.Category)
-            .Where(u => u.UserId == userId)
-            .ToListAsync();
+            .ThenInclude(g => g.Group)
+            .Where(u => u.UserId == userId);
+
+        if (from.HasValue)
+        {
+            var start = DateTime.SpecifyKind(from.Value.Date, DateTimeKind.Utc);
+            query = query.Where(e => e.Date >= start);
+        }
+
+        if (to.HasValue)
+        {
+            var end = DateTime.SpecifyKind(to.Value.Date.AddDays(1), DateTimeKind.Utc);
+            query = query.Where(e => e.Date < end);
+        }
+
+        return query.ToListAsync();
     }
 
     public async Task<ExpenseResponse> AddExpense(Expense addExpenseRequest)
@@ -27,7 +41,7 @@ public class ExpensesRepository(FinanceDbContext context) : IExpensesRepository
         {
             _dbContext.AppUsers.Add(new AppUser { Id = addExpenseRequest.UserId });
         }
-        
+
         _dbContext.Expenses.Add(addExpenseRequest);
         await _dbContext.SaveChangesAsync();
         return MapToExpenseResponse(addExpenseRequest);
@@ -60,8 +74,6 @@ public class ExpensesRepository(FinanceDbContext context) : IExpensesRepository
             .FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
         if (expense is null) return null;
         
-        Console.WriteLine($"id={request.Id}, id={id}, userId={userId}");
-
         expense.Name = request.Name;
         expense.Amount = request.Amount;
         expense.Description = request.Description;
@@ -69,11 +81,37 @@ public class ExpensesRepository(FinanceDbContext context) : IExpensesRepository
 
         var category = await _dbContext.Categories.FindAsync(request.CategoryId);
         if (category is null) return null;
-        
+
         expense.Category = category;
         expense.UpdatedAt = DateTime.UtcNow;
-        
+
         await _dbContext.SaveChangesAsync();
         return MapToExpenseResponse(expense);
+    }
+
+    public async Task<MonthlyProfileInfo> SaveUserProfile(string userId, int profileId, DateOnly month)
+    {
+        _dbContext.MonthlyProfiles.Add(new MonthlyProfile
+        {
+            AppUserId = userId,
+            ProfileId = profileId,
+            Month = month
+        });
+        
+        await _dbContext.SaveChangesAsync();
+        var name = await _dbContext.Profiles
+            .Where(p => p.Id == profileId)
+            .Select(p => p.Name)
+            .FirstAsync();
+
+        return new MonthlyProfileInfo(profileId, name);
+    }
+    
+    public async Task<MonthlyProfile?> GetProfile(string userId, DateOnly month)
+    {
+        return await _dbContext.MonthlyProfiles
+            .AsNoTracking()
+            .Include(m => m.Profile)
+            .FirstOrDefaultAsync(m => m.AppUserId == userId && m.Month == month);
     }
 }
