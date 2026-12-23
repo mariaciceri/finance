@@ -29,3 +29,8 @@ export interface PatchExpense {
     date: string
     categoryId: number
 }
+
+export interface MonthlyProfileInfo {
+    profileId: number,
+    name: string
+}
