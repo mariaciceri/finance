@@ -1,5 +1,6 @@
 using Finances.Api.Data;
 using Finances.Api.Repository;
+using Finances.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddScoped<IExpensesRepository, ExpensesRepository>();
+builder.Services.AddScoped<OnnxService>();
+builder.Services.AddScoped<ReportService>();
 
 string GetConnectionString()
 {
