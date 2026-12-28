@@ -3,13 +3,16 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/compo
 import {ChartContainer, ChartTooltip, type ChartConfig} from "@/components/ui/chart"
 import {formatAmount, monthName, type ReportData} from "../utils/report"
 
-type Point = { month: string; amount: number; change: number | null }
+type Point = { 
+    month: string; 
+    amount: number; 
+    change: number | null 
+}
 
 const config = {
     amount: {label: "Amount", color: "var(--foreground)"},
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
-// The box that shows up when you click a bar
 function MonthTooltip({active, payload}: {
     active?: boolean
     payload?: readonly { payload: Point }[]
@@ -62,8 +65,8 @@ export function MonthlyBarChart({totals}: { totals: ReportData["totalsByMonth"] 
                             tickFormatter={(name: string) => name.slice(0, 3)}
                         />
                         <YAxis tickLine={false} axisLine={false}/>
-                        <ChartTooltip trigger="click" content={<MonthTooltip/>}/>
-                        <Bar dataKey="amount" fill="var(--color-amount)" radius={4} cursor="pointer"/>
+                        <ChartTooltip content={<MonthTooltip/>}/>
+                        <Bar dataKey="amount" radius={1} cursor="pointer"/>
                     </BarChart>
                 </ChartContainer>
             </CardContent>
