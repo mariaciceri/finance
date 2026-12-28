@@ -1,4 +1,4 @@
-import {Badge} from "@/components/ui/badge"
+import {Badge} from "@/components/ui/badge";
 import {
     Table,
     TableBody,
@@ -6,25 +6,21 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"
-import {buttonVariants} from "@/components/ui/button"
+} from "@/components/ui/table";
+import {buttonVariants} from "@/components/ui/button";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
 
-import {useCategories} from "@/hooks/useCategories"
-import {GROUP_CSS_ID} from "@/utils/categoryColors"
+import {useCategories} from "@/hooks/useCategories";
+import {GROUP_CSS_ID} from "@/utils/categoryColors";
 import type {Expense} from "@/utils/types.ts";
+import {formatMoney} from "../utils/moneyFormatter.ts";
 import {format, parseISO} from "date-fns";
 
-export const CURRENCY = "SEK"
-
-export function formatMoney(value: number) {
-    return new Intl.NumberFormat(undefined, {style: "currency", currency: CURRENCY}).format(value)
-}
 
 export function CategoryBadge({category}: { category: string }) {
     const {data: categories} = useCategories()
@@ -74,7 +70,7 @@ export function ExpenseTable({expenses, onEdit, onDelete}: {
                         <TableCell className="text-right">
                             <DropdownMenu>
                                 <DropdownMenuTrigger
-                                    className={buttonVariants({variant: "ghost", size: "icon"})}
+                                    className={buttonVariants({variant: "ghost", size: "icon", className: "cursor-pointer"})}
                                     aria-label="Expense actions"
                                 >
                                     ⋯
