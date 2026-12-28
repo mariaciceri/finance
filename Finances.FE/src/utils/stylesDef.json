@@ -1,0 +1,55 @@
+[
+  {
+    "id": 0,
+    "name": "Well regulated Spender",
+    "summary": "Your money is spread evenly across everyday life.",
+    "description": "No single category takes over your budget. You spend a bit on food, transport, shopping and bills, and nothing stands out as too much. This is the most common profile, so keep an eye on small changes from month to month.",
+    "focus": []
+  },
+  {
+    "id": 1,
+    "name": "Too many bills",
+    "summary": "A big part of your money goes to bills and services.",
+    "description": "Things like electricity, phone, internet, insurance and other fixed services take a large share of your spending. These costs repeat every month, so cutting or comparing them can save you money all year.",
+    "focus": [
+      "Bills and services"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Exquisite Taste",
+    "summary": "You like to spend on good food, fun and experiences.",
+    "description": "A bigger share of your money goes to eating out, entertainment and travel than for most people. These are things you enjoy, so the goal is not to stop, only to plan them so they do not surprise you at the end of the month.",
+    "focus": [
+      "Dining and drinks",
+      "Entertainment",
+      "Travel"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Lets getting moving",
+    "summary": "A lot of your spending is about getting around.",
+    "description": "Fuel, public transport, taxis, car repairs and similar costs take a large part of your budget. Small changes in how you travel, like combining trips or comparing prices, can make a real difference.",
+    "focus": [
+      "Transport and car"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Shopping makes me snacky",
+    "summary": "Shopping and groceries are the biggest parts of your spending.",
+    "description": "Clothes, electronics, home items and other purchases are where most of your money goes. These purchases are often not planned, so waiting a few days before buying something can help you spend only on what you really want.",
+    "focus": [
+      "Shopping",
+      "Groceries"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "To be determined",
+    "summary": "We need more expenses before we can find your profile.",
+    "description": "Your profile is based on how your spending is split between categories. Add more expenses and we will show your profile here.",
+    "focus": []
+  }
+]
