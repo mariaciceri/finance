@@ -21,7 +21,7 @@ import {
     DialogHeader,
     DialogTitle
 } from "@/components/ui/dialog";
-import {toast} from "@/components/ui/toast"
+import {toast} from "@/components/ui/toast";
 import {ReportSummary} from "@/components/ReportSummary.tsx";
 
 const sum = (items: Expense[]) => items.reduce((total, e) => total + e.amount, 0);
