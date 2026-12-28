@@ -11,7 +11,6 @@ import {
 
 import {AddExpenseModal} from "./AddExpenseModal";
 import {ExpenseTable, formatMoney} from "./ExpenseTable";
-//import {mockExpenses} from "@/utils/mockExpenses";
 import type {Expense, NewExpense} from "@/utils/types";
 import {useExpenses, useAddExpense, useDeleteExpense, useUpdateExpense} from "@/hooks/useExpenses.ts";
 import {
@@ -31,7 +30,7 @@ export default function Finances() {
     const {user} = useUser();
     const {userId} = useAuth();
     const {data: expenses} = useExpenses(userId ?? null);
-        const addExpense = useAddExpense(userId ?? null);
+    const addExpense = useAddExpense(userId ?? null);
     const deleteExpense = useDeleteExpense(userId ?? null);
     const updateExpense = useUpdateExpense(userId ?? null);
 
@@ -81,7 +80,8 @@ export default function Finances() {
                 success: "Expense updated",
                 error: "Could not update the expense",
             });
-            request.catch(() => {});
+            request.catch(() => {
+            });
         } else {
             const request = addExpense.mutateAsync(newExpense);
             toast.promise(request, {
@@ -89,7 +89,8 @@ export default function Finances() {
                 success: "Expense saved",
                 error: "Could not save the expense",
             });
-            request.catch(() => {});
+            request.catch(() => {
+            });
         }
     }
 
