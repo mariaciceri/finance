@@ -4,13 +4,14 @@ import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from "@/components/ui/dialog";
 import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
-import {Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList} from "@/components/ui/command";
 import {toast} from "@/components/ui/toast";
-import {cn} from "@/lib/utils";
 import {useCategories} from "@/hooks/useCategories.ts";
 import {useAddRecurring, useEditRecurring} from "@/hooks/useRecurring.ts";
 import {useAuth} from "@clerk/react";
 import type {RecurringExpense} from "@/utils/recurring.ts";
+import CategorySelection from "@/components/CategorySelection.tsx";
+import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip.tsx";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select.tsx";
 
 type Props = { recurring: RecurringExpense | null; onClose: () => void };
 
@@ -25,6 +26,7 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
     const [day, setDay] = useState(recurring ? String(recurring.dayOfMonth) : "1");
     const [categoryId, setCategoryId] = useState<number | null>(recurring?.categoryId ?? null);
     const [categoryOpen, setCategoryOpen] = useState(false);
+    const [tipOpen, setTipOpen] = useState(false);
 
     const groups = useMemo(() => {
         const map = new Map<string, NonNullable<typeof categories>>();
@@ -43,13 +45,26 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
     async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         if (!valid) return;
-        const data = {name: name.trim(), amount: Number(amount), dayOfMonth: Number(day), categoryId};
+        const data = {
+            name: name.trim(), 
+            amount: Number(amount), 
+            dayOfMonth: Number(day), categoryId
+        };
+        const options = {onSuccess: onClose}
+        
         try {
-            if (recurring) await editRecurring.mutateAsync({id: recurring.id, ...data});
-            else await addRecurring.mutateAsync(data);
+            if (recurring) 
+                await editRecurring.mutateAsync({id: recurring.id, ...data}, options);
+            else 
+                await addRecurring.mutateAsync(data, options);
             onClose();
         } catch {
-            toast.add({type: "destructive", title: "Could not save", description: "Please try again."});
+            toast.add(
+                {
+                    type: "destructive", 
+                    title: "Could not save", 
+                    description: "Please try again."
+                });
         }
     }
 
@@ -72,44 +87,47 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="day">Day of month</Label>
-                        <Input id="day" type="number" min="1" max="31" value={day}
-                               onChange={(e) => setDay(e.target.value)}/>
+                        <Select value={day} onValueChange={(value) => setDay(value ?? "1")}>
+                            <SelectTrigger id="day" className="w-full">
+                                <SelectValue/>
+                            </SelectTrigger>
+                            <SelectContent>
+                                {Array.from({length: 31}, (_, i) => String(i + 1)).map((d) => (
+                                    <SelectItem key={d} value={d}>{d}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                     <div className="space-y-2">
                         <Label>Category</Label>
                         <Popover open={categoryOpen} onOpenChange={setCategoryOpen}>
-                            <PopoverTrigger render={<Button type="button" variant="outline" className="w-full justify-start"/>}>
+                            <PopoverTrigger
+                                render={<Button type="button" variant="outline" className="w-full justify-start"/>}>
                                 {selected?.name ?? "Choose category"}
                             </PopoverTrigger>
                             <PopoverContent className="w-(--anchor-width) p-0" align="start">
-                                <Command>
-                                    <CommandInput placeholder="Search categories..."/>
-                                    <CommandList>
-                                        <CommandEmpty>No category found.</CommandEmpty>
-                                        {groups.map((group) => (
-                                            <CommandGroup key={group.title} heading={group.title}>
-                                                {group.items.map((c) => (
-                                                    <CommandItem key={c.id} value={c.name} keywords={[group.title]}
-                                                                 onSelect={() => {
-                                                                     setCategoryId(c.id);
-                                                                     setCategoryOpen(false);
-                                                                 }}>
-                                                        <span className={cn("mr-2 w-4", categoryId === c.id ? "opacity-100" : "opacity-0")}>✓</span>
-                                                        {c.name}
-                                                    </CommandItem>
-                                                ))}
-                                            </CommandGroup>
-                                        ))}
-                                    </CommandList>
-                                </Command>
+                                <CategorySelection
+                                    categoryId={categoryId}
+                                    setCategoryId={setCategoryId}
+                                    setCategoryOpen={setCategoryOpen}
+                                    groups={groups}
+                                />
                             </PopoverContent>
                         </Popover>
                     </div>
-                    <Button type="submit" disabled={!valid || saving}>
-                        {saving ? "Saving..." : "Save"}
-                    </Button>
+                    <Tooltip
+                        open={tipOpen && !valid}
+                        onOpenChange={setTipOpen}
+                    >
+                        <TooltipTrigger render={<span tabIndex={0} className="inline-block"/>}>
+                            <Button type="submit" disabled={!valid || saving}>
+                                {saving ? "Saving..." : "Save"}
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>All fields must be filled to save</TooltipContent>
+                    </Tooltip>
                 </form>
             </DialogContent>
         </Dialog>
-    );
+    )
 }
