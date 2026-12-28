@@ -34,3 +34,8 @@ export interface MonthlyProfileInfo {
     profileId: number,
     name: string
 }
+
+export interface CategoryGroup {
+    title: string,
+    items: Category[]
+}
