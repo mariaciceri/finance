@@ -3,14 +3,7 @@ import {format, parseISO} from "date-fns"
 
 import {Button, buttonVariants} from "@/components/ui/button"
 import {Calendar} from "@/components/ui/calendar"
-import {
-    Command,
-    CommandEmpty,
-    CommandGroup,
-    CommandInput,
-    CommandItem,
-    CommandList,
-} from "@/components/ui/command"
+
 import {
     Dialog,
     DialogContent,
@@ -25,8 +18,9 @@ import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover"
 import {Textarea} from "@/components/ui/textarea"
 import {cn} from "@/lib/utils"
 
-import type {NewExpense, Category, Expense} from "@/utils/types"
+import type {NewExpense, Category, Expense, CategoryGroup} from "@/utils/types"
 import {useCategories} from "@/hooks/useCategories"
+import CategorySelection from "@/components/CategorySelection.tsx";
 
 interface AddExpenseModalProps {
     open: boolean
@@ -59,7 +53,7 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
         }
     }, [open, expense])
 
-    const groups = useMemo(() => {
+    const groups: CategoryGroup[] = useMemo(() => {
         const map = new Map<string, Category[]>()
         if (categories) {
             for (const c of categories) {
@@ -175,33 +169,12 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
                                 <span className="ml-2 opacity-50">▾</span>
                             </PopoverTrigger>
                             <PopoverContent className="w-(--radix-popover-trigger-width) p-0" align="start">
-                                <Command>
-                                    <CommandInput placeholder="Search categories..."/>
-                                    <CommandList>
-                                        <CommandEmpty>No category found.</CommandEmpty>
-                                        {groups.map((group) => (
-                                            <CommandGroup key={group.title} heading={group.title}>
-                                                {group.items.map((c) => (
-                                                    <CommandItem
-                                                        key={c.id}
-                                                        value={c.name}
-                                                        keywords={[group.title]}
-                                                        onSelect={() => {
-                                                            setCategoryId(c.id)
-                                                            setCategoryOpen(false)
-                                                        }}
-                                                    >
-                                                        <span
-                                                            className={cn("mr-2 w-4", categoryId === c.id  ? "opacity-100" : "opacity-0")}>
-                                                            ✓
-                                                        </span>
-                                                        {c.name}
-                                                    </CommandItem>
-                                                ))}
-                                            </CommandGroup>
-                                        ))}
-                                    </CommandList>
-                                </Command>
+                                <CategorySelection 
+                                    categoryId={categoryId} 
+                                    setCategoryId={setCategoryId} 
+                                    setCategoryOpen={setCategoryOpen}
+                                    groups={groups}
+                                />
                             </PopoverContent>
                         </Popover>
                         {errors.category && <p className="text-sm text-destructive">{errors.category}</p>}
@@ -224,10 +197,12 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
                         <Button
                             type="button"
                             variant="ghost"
-                            onClick={() => onOpenChange(false)}>
+                            onClick={() => onOpenChange(false)}
+                            className="cursor-pointer"
+                        >
                             Cancel
                         </Button>
-                        <Button type="submit">
+                        <Button type="submit" className="cursor-pointer">
                             Save expense
                         </Button>
                     </DialogFooter>
