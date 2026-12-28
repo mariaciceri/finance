@@ -25,48 +25,56 @@ function UserMenu() {
     const displayName = `${user.firstName} ${user.lastName}`
 
     return (
-        <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger>
-                <p
-                    className="rounded-full"
-                    aria-label="Open account menu"
-                >
-                    <UserAvatar />
-                </p>
-            </SheetTrigger>
+        <>
+            <Link
+                to="/finances"
+                className="mx-6 p-2 rounded-sm hover:bg-secondary-foreground hover:text-primary-foreground"
+                aria-label="Home page">
+                <span className="font-semibold">My Finances</span>
+            </Link>
 
-            <SheetContent side="right" className="w-80">
-                <SheetHeader className="items-center text-center">
-                    <Avatar className="size-20">
-                        <AvatarImage src={user.imageUrl} alt={displayName}/>
-                    </Avatar>
-                    <SheetTitle>{displayName}</SheetTitle>
-                    <SheetDescription>{email}</SheetDescription>
-                </SheetHeader>
-
-                <Separator/>
-
-                <nav className="flex flex-col gap-1 px-4">
-                    <Button
-                        variant="ghost"
-                        className="justify-start"
-                        onClick={() => setOpen(false)}
+            <Sheet open={open} onOpenChange={setOpen}>
+                <SheetTrigger>
+                    <p
+                        className="rounded-full"
+                        aria-label="Open account menu"
                     >
-                        <Link to="/settings" aria-label="Go to settings page">
-                            Settings
-                        </Link>
-                    </Button>
+                        <UserAvatar/>
+                    </p>
+                </SheetTrigger>
 
-                    <Button
-                        variant="ghost"
-                        className="justify-start"
-                        onClick={() => signOut({redirectUrl: "/"})}
-                    >
-                        Sign out
-                    </Button>
-                </nav>
-            </SheetContent>
-        </Sheet>
+                <SheetContent side="right" className="w-80">
+                    <SheetHeader className="items-center text-center">
+                        <Avatar className="size-20">
+                            <AvatarImage src={user.imageUrl} alt={displayName}/>
+                        </Avatar>
+                        <SheetTitle>{displayName}</SheetTitle>
+                        <SheetDescription>{email}</SheetDescription>
+                    </SheetHeader>
+
+                    <Separator/>
+
+                    <nav className="flex flex-col gap-1 px-4">
+                        <Button
+                            variant="ghost"
+                            className="justify-start"
+                            onClick={() => setOpen(false)}
+                        >
+                            <Link to="/settings" aria-label="Go to settings page">
+                                Settings
+                            </Link>
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            className="justify-start cursor-pointer"
+                            onClick={() => signOut({redirectUrl: "/"})}
+                        >
+                            Sign out
+                        </Button>
+                    </nav>
+                </SheetContent>
+            </Sheet>
+        </>
     );
 }
 
@@ -79,18 +87,12 @@ export default function Navbar() {
                     to="/"
                     className="flex items-center gap-2"
                     aria-label="Home page">
-                    <div className="flex size-9 items-center justify-center rounded-md
-                     bg-primary text-sm font-bold text-primary-foreground">
-                        L
+                    <div className="flex size-9 items-center justify-center rounded-sm
+                     bg-secondary text-sm font-bold"
+                    >
+                        <img src="/money.svg" alt="Money bill"/>
                     </div>
-                    <span className="font-semibold">YourAppName</span>
-                </Link>
-                
-                <Link
-                    to="/finances"
-                    className="flex items-center gap-2"
-                    aria-label="Home page">
-                    <span className="font-semibold">My Finances</span>
+                    <span className="font-semibold">Tally</span>
                 </Link>
 
                 <div className="flex items-center gap-2">
