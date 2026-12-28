@@ -81,9 +81,9 @@ function SpendingBars() {
                         <span>{row.name}</span>
                         <span className="text-muted-foreground">{row.percent}%</span>
                     </div>
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
+                    <div className="h-3 w-full overflow-hidden bg-muted">
                         <div
-                            className="h-full rounded-full bg-primary transition-[width]
+                            className="h-full bg-primary transition-[width]
                              duration-1000 ease-out motion-reduce:transition-none"
                             style={{
                                 width: inView ? `${row.percent * 2.5}%` : "0%",
@@ -125,9 +125,8 @@ export default function Home() {
                         See your spending in one place
                     </h2>
                     <p className="mt-4 text-muted-foreground">
-                        Every purchase goes into one of nine groups. You can also pick a
-                        more exact label, like "Pharmacy" or "Fuel", so your tips are more
-                        specific.
+                        Every purchase goes into one of nine groups. Each group has subgroups to help you
+                        visualize your habits.
                     </p>
                     <p className="mt-4 text-muted-foreground">
                         The bars on the right show an example month. Yours will fill in as
