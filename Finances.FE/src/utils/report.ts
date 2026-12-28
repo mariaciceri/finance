@@ -10,9 +10,10 @@ export type ReportData = {
 }
 
 export const monthName = (month: number) =>
-    new Date(2000, month - 1, 1).toLocaleString("en-US", { month: "long" })
+    new Date(2000, month - 1, 1).toLocaleString("en-GB", { month: "long" })
 
-export const formatAmount = (amount: number) => amount.toLocaleString("en-US")
+export const formatAmount = (amount: number) => 
+    amount.toLocaleString("sv-SE")
 
 export function getLastTwoMonths(rows: ReportData["lastTwoMonths"]) {
     const months = rows.map((row) => row.month)
