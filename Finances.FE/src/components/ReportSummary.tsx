@@ -28,9 +28,9 @@ function ReportBody() {
 
     return (
         <>
-        {!data || !("totalsByMonth" in data) &&
-            <p>No report to be displayed yet! Use the app a bit and then check again.</p>
-        }
+            {!data || !("totalsByMonth" in data) &&
+                <p>No report to be displayed yet! Use the app a bit and then check again.</p>
+            }
             <div className="min-w-0 space-y-4">
                 <LatestMonthSummary categories={data.categories} month={latest}/>
                 <GroupPieChart categories={data.categories} month={latest}/>
@@ -44,8 +44,13 @@ function ReportBody() {
 export function ReportSummary() {
     return (
         <Dialog>
-            <DialogTrigger render={<Button variant="outline"/>}>View report</DialogTrigger>
-            <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+            <DialogTrigger
+                render={<Button variant="outline"/>}
+                className="cursor-pointer"
+            >
+                View report
+            </DialogTrigger>
+            <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl sm:p-8">
                 <DialogHeader>
                     <DialogTitle>Report summary</DialogTitle>
                 </DialogHeader>
