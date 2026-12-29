@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card"
 import {
     Table,
     TableBody,
@@ -7,12 +7,11 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import { formatAmount, getLastTwoMonths, monthName, type ReportData } from "../utils/report"
+import {formatAmount, getLastTwoMonths, monthName, type ReportData} from "../utils/report"
 
-// The only part of the report that has color
-function Change({ before, after }: { before?: number; after?: number }) {
-    // Not used in one of the months: no percentage
-    if (!before || !after) return <span className="text-muted-foreground">-</span>
+function Change({before, after}: { before?: number; after?: number }) {
+    if (!before || !after)
+        return <span className="text-muted-foreground">-</span>
 
     const percent = ((after - before) / before) * 100
     if (percent === 0) return <span>0%</span>
@@ -22,19 +21,18 @@ function Change({ before, after }: { before?: number; after?: number }) {
 
     return (
         <span className={color}>
-      {percent > 0 ? "+" : ""}
-            {percent.toFixed(1)}%
-    </span>
+          {percent > 0 ? "+" : ""} {percent.toFixed(1)}%
+        </span>
     )
 }
 
-export function MonthComparison({ rows }: { rows: ReportData["lastTwoMonths"] }) {
+export function MonthComparison({rows}: { rows: ReportData["lastTwoMonths"] }) {
     if (rows.length === 0) return null
 
-    const { latest, previous } = getLastTwoMonths(rows)
+    const {latest, previous} = getLastTwoMonths(rows)
     const names = [...new Set(rows.map((row) => row.category))]
     const amountFor = (name: string, month: number) =>
-        rows.find((row) => row.category === name && row.month === month)?.amount
+        rows.find((row) => row.category === name && row.month === month)?.amount;
 
     return (
         <Card>
@@ -63,7 +61,7 @@ export function MonthComparison({ rows }: { rows: ReportData["lastTwoMonths"] })
                                     <TableCell className="text-right">{formatAmount(before ?? 0)}</TableCell>
                                     <TableCell className="text-right">{formatAmount(after ?? 0)}</TableCell>
                                     <TableCell className="text-right">
-                                        <Change before={before} after={after} />
+                                        <Change before={before} after={after}/>
                                     </TableCell>
                                 </TableRow>
                             )
