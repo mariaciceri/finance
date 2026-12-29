@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {SignInButton, Show, useClerk, useUser} from "@clerk/react";
-import {Button} from "@/components/ui/button";
+import {Button, buttonVariants} from "@/components/ui/button";
 import {Avatar, AvatarImage} from "@/components/ui/avatar";
 import {Separator} from "@/components/ui/separator";
 import {
@@ -55,15 +55,14 @@ function UserMenu() {
                     <Separator/>
 
                     <nav className="flex flex-col gap-1 px-4">
-                        <Button
-                            variant="ghost"
-                            className="justify-start"
+                        <Link
+                            to="/settings"
+                            aria-label="Go to settings page"
                             onClick={() => setOpen(false)}
+                            className={buttonVariants({variant: "ghost", className: "justify-start w-full"})}
                         >
-                            <Link to="/settings" aria-label="Go to settings page">
-                                Settings
-                            </Link>
-                        </Button>
+                            Settings
+                        </Link>
                         <Button
                             variant="ghost"
                             className="justify-start cursor-pointer"
