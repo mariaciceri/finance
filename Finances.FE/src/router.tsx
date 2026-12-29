@@ -9,6 +9,7 @@ import Settings from "@/components/Settings.tsx";
 import {Toaster} from "@/components/ui/toast.tsx";
 import {TooltipProvider} from "@/components/ui/tooltip.tsx";
 import Finances from "@/components/Finances.tsx";
+import {NotFound} from "@/components/NotFound";
 
 function RootLayout() {
     return (
@@ -46,7 +47,7 @@ const financeRoute = createRoute(
 const routeTree = rootRoute.addChildren(
     [homeRoute, settingsRoute, financeRoute]
 );
-export const router = createRouter({routeTree})
+export const router = createRouter({routeTree, defaultNotFoundComponent: NotFound})
 
 declare module '@tanstack/react-router' {
     interface Register {
