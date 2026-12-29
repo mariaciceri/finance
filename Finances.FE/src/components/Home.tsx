@@ -148,6 +148,9 @@ export default function Home() {
                     </p>
                 </div>
             </section>
+            <section className="border-t bg-muted p-4">
+                Developed by Maria Ciceri® @Salt Stockholm
+            </section>
         </main>
     );
 }
