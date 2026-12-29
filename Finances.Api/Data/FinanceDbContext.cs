@@ -38,12 +38,13 @@ public class FinanceDbContext(DbContextOptions<FinanceDbContext> opts) : DbConte
                 "Pet Shopping"
             ]),
             ("Health and personal care", [
-                "Doctor and hospital", "Dentist", "Eyes and glasses", "Pharmacy", "Beauty and hair"
+                "Doctor and hospital", "Dentist", "Eyes and glasses", "Pharmacy", "Beauty and hair",
+                "Gym membership", "Spa"
             ]),
             ("Bills and services", [
                 "Electricity, water and gas", "Phone and internet", "TV and cable", "Insurance",
                 "Taxes and accounting", "Legal services", "Money transfer", "Post and shipping",
-                "Cleaning and laundry", "Home repairs"
+                "Cleaning and laundry", "Home repairs", "Rent"
             ]),
             ("Entertainment", [
                 "Cinema and shows", "Sports and clubs", "Games and apps", "Betting", "Parks and attractions"
