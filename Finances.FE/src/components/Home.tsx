@@ -24,7 +24,6 @@ const sampleSpending = [
     {name: "Other", percent: 7},
 ];
 
-// Returns true once the element has scrolled into view (only fires once).
 function useInView<T extends HTMLElement>(threshold = 0.3) {
     const ref = useRef<T>(null);
     const [inView, setInView] = useState(false);
@@ -105,8 +104,8 @@ export default function Home() {
                     Know where your money goes before the month ends
                 </h1>
                 <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-                    Add your spending, see it sorted into simple groups, and get short
-                    tips based on how you spend.
+                    Add your spending, see it sorted into simple groups, get a spending report and a profile based
+                    on your choices.
                 </p>
                 <Show when="signed-out">
                     <div className="mt-8">
@@ -143,7 +142,7 @@ export default function Home() {
                     </h2>
                     <p className="mt-4 text-muted-foreground">
                         The app looks at your habits and tells you what stands out, for
-                        example if eating out is growing faster than your other spending.
+                        example if eating out is the one group you spend most money on.
                         You decide what to do with it.
                     </p>
                 </div>
