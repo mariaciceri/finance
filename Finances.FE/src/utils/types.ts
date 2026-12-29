@@ -39,3 +39,11 @@ export interface CategoryGroup {
     title: string,
     items: Category[]
 }
+
+export interface Profile {
+    id: number,
+    name: string,
+    summary: string,
+    description: string,
+    focus: string[]
+}
