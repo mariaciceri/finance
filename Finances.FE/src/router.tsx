@@ -10,6 +10,7 @@ import {Toaster} from "@/components/ui/toast.tsx";
 import {TooltipProvider} from "@/components/ui/tooltip.tsx";
 import Finances from "@/components/Finances.tsx";
 import {NotFound} from "@/components/NotFound";
+import UserProfile from "@/components/UserProfile.tsx";
 
 function RootLayout() {
     return (
@@ -37,6 +38,13 @@ const settingsRoute = createRoute(
     }
 )
 
+const profileRoute = createRoute(
+    {
+        getParentRoute: () =>
+            rootRoute, path: '/profile', component: UserProfile
+    }
+)
+
 const financeRoute = createRoute(
     {
         getParentRoute: () => 
@@ -45,7 +53,7 @@ const financeRoute = createRoute(
 )
 
 const routeTree = rootRoute.addChildren(
-    [homeRoute, settingsRoute, financeRoute]
+    [homeRoute, settingsRoute, financeRoute, profileRoute]
 );
 export const router = createRouter({routeTree, defaultNotFoundComponent: NotFound})
 
