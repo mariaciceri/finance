@@ -1,4 +1,3 @@
-// components/InfoTip.tsx
 import type {ReactNode} from "react";
 import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 
