@@ -5,42 +5,21 @@ import {useUser} from "@clerk/react";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
-
 import {
     Tooltip,
     TooltipContent,
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {toast} from "@/components/ui/toast";
-import {UserAvatar} from "@/components/UserAvatar.tsx";
-import {useProfileStyle} from "@/hooks/useThisMonthProfile.ts";
-import {RecurringExpenses} from "@/components/RecurringExpenses.tsx";
-
-import styleDef from "../utils/stylesDef.json";
-import {Dialog, DialogContent, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
-
-type Profile = {
-    id: number;
-    name: string;
-    summary: string;
-    description: string;
-    focus: string[];
-}
 
 function SettingsForm() {
-    const {data: profileData} = useProfileStyle();
+    
     const {user} = useUser();
     const [firstName, setFirstName] = useState(user?.firstName ?? "");
     const [lastName, setLastName] = useState(user?.lastName ?? "");
     const [saving, setSaving] = useState(false);
     const [tipOpen, setTipOpen] = useState(false);
-    const [expandProfile, setExpandProfile] = useState(false);
-    const [profTipOpen, setProfTipOpen] = useState(false);
-    const profiles: Profile[] = styleDef;
-    const profile = profiles.find((p) => p.id === profileData?.profileId);
-
-
-    if (!profile) return null;
+    
     if (!user) return null;
 
     const changed =
@@ -75,26 +54,6 @@ function SettingsForm() {
     return (
         <>
             <form onSubmit={handleSave} className="space-y-6">
-                <div className="flex items-center gap-4">
-                    <Tooltip open={profTipOpen} onOpenChange={setProfTipOpen}>
-                        <TooltipTrigger render={<span tabIndex={0} className="inline-block"/>}>
-                            <UserAvatar className="size-24"/>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            {profile.summary}
-                        </TooltipContent>
-                    </Tooltip>
-                    <p className="text-sm text-muted-foreground flex">
-                        Spending style: {profileData?.name}
-                        <span
-                            onClick={() => setExpandProfile(true)}
-                            className="cursor-pointer justify-end sm:mx-8"
-                        >
-                        +
-                    </span>
-                    </p>
-                </div>
-
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                         <Label htmlFor="firstName">First name</Label>
@@ -132,15 +91,6 @@ function SettingsForm() {
                     <TooltipContent>Change your name to save</TooltipContent>
                 </Tooltip>
             </form>
-
-            <Dialog open={expandProfile} onOpenChange={setExpandProfile}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>{profile.name}</DialogTitle>
-                    </DialogHeader>
-                    <p>{profile.description}</p>
-                </DialogContent>
-            </Dialog>
         </>
     );
 }
@@ -168,11 +118,8 @@ export default function Settings() {
             {isLoaded && isSignedIn &&
                 <>
                     <SettingsForm/>
-                    <RecurringExpenses/>
                 </>
             }
-
-
         </main>
     );
 }
