@@ -8,15 +8,6 @@ import type {RecurringExpense} from "@/utils/recurring.ts"
 import {useAuth} from "@clerk/react";
 import {RecurringExpenseDialog} from "@/components/RecurringExpenseDialog.tsx";
 
-function showError() {
-    toast.add(
-        {
-            type: "destructive", 
-            title: "Something went wrong", 
-            description: "Please try again."
-        });
-}
-
 export function RecurringExpenses() {
     const {userId} = useAuth();
     const {data: items = []} = useRecurring(userId ?? null)
@@ -36,10 +27,15 @@ export function RecurringExpenses() {
 
     function handleConfirmDelete() {
         if (!recurringToDelete) return
-        remove.mutate(recurringToDelete.id, {
-            onSuccess: () => setRecurringToDelete(null),
-            onError: showError,
+        const request = remove.mutateAsync(recurringToDelete.id)
+        setRecurringToDelete(null)
+
+        toast.promise(request, {
+            loading: "Deleting recurring expense...",
+            success: "Recurring expense deleted",
+            error: "Could not delete the recurring expense",
         })
+        request.catch(() => {})
     }
 
     return (

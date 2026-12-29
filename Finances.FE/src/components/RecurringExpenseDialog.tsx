@@ -46,25 +46,30 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
         e.preventDefault();
         if (!valid) return;
         const data = {
-            name: name.trim(), 
-            amount: Number(amount), 
+            name: name.trim(),
+            amount: Number(amount),
             dayOfMonth: Number(day), categoryId
         };
-        const options = {onSuccess: onClose}
-        
-        try {
-            if (recurring) 
-                await editRecurring.mutateAsync({id: recurring.id, ...data}, options);
-            else 
-                await addRecurring.mutateAsync(data, options);
-            onClose();
-        } catch {
-            toast.add(
-                {
-                    type: "destructive", 
-                    title: "Could not save", 
-                    description: "Please try again."
-                });
+        onClose();
+
+        if (recurring) {
+            const request = editRecurring.mutateAsync({id: recurring.id, ...data});
+            toast.promise(request, {
+                loading: "Updating recurring expense...",
+                success: "Recurring expense updated",
+                error: "Could not update the recurring expense",
+            })
+            request.catch(() => {
+            })
+        } else {
+            const request = addRecurring.mutateAsync(data);
+            toast.promise(request, {
+                loading: "Saving recurring expense...",
+                success: "Recurring expense saved",
+                error: "Could not save the recurring expense",
+            })
+            request.catch(() => {
+            })
         }
     }
 
@@ -78,12 +83,23 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="name">Name</Label>
-                        <Input id="name" maxLength={50} value={name} onChange={(e) => setName(e.target.value)}/>
+                        <Input
+                            id="name"
+                            maxLength={50}
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="amount">Amount</Label>
-                        <Input id="amount" type="number" min="0.01" step="0.01" value={amount}
-                               onChange={(e) => setAmount(e.target.value)}/>
+                        <Input
+                            id="amount"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            value={amount}
+                            onChange={(e) => setAmount(e.target.value)}
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="day">Day of month</Label>
