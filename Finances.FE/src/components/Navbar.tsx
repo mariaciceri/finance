@@ -39,7 +39,7 @@ function UserMenu() {
                         className="rounded-full"
                         aria-label="Open account menu"
                     >
-                        <UserAvatar/>
+                        <UserAvatar className="cursor-pointer"/>
                     </p>
                 </SheetTrigger>
 
@@ -54,7 +54,15 @@ function UserMenu() {
 
                     <Separator/>
 
-                    <nav className="flex flex-col gap-1 px-4">
+                    <nav className="flex flex-col gap-1 px-2 py-2">
+                        <Link
+                            to="/profile"
+                            aria-label="Go to settings page"
+                            onClick={() => setOpen(false)}
+                            className={buttonVariants({variant: "ghost", className: "justify-start w-full"})}
+                        >
+                            Profile
+                        </Link>
                         <Link
                             to="/settings"
                             aria-label="Go to settings page"
