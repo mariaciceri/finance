@@ -228,6 +228,18 @@ namespace Finances.Api.Migrations
                         },
                         new
                         {
+                            Id = 506,
+                            GroupId = 5,
+                            Name = "Gym membership"
+                        },
+                        new
+                        {
+                            Id = 507,
+                            GroupId = 5,
+                            Name = "Spa"
+                        },
+                        new
+                        {
                             Id = 601,
                             GroupId = 6,
                             Name = "Electricity, water and gas"
@@ -285,6 +297,12 @@ namespace Finances.Api.Migrations
                             Id = 610,
                             GroupId = 6,
                             Name = "Home repairs"
+                        },
+                        new
+                        {
+                            Id = 611,
+                            GroupId = 6,
+                            Name = "Rent"
                         },
                         new
                         {
