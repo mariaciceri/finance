@@ -10,7 +10,6 @@ import {useAddRecurring, useEditRecurring} from "@/hooks/useRecurring.ts";
 import {useAuth} from "@clerk/react";
 import type {RecurringExpense} from "@/utils/recurring.ts";
 import CategorySelection from "@/components/CategorySelection.tsx";
-import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip.tsx";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select.tsx";
 
 type Props = { recurring: RecurringExpense | null; onClose: () => void };
@@ -26,7 +25,6 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
     const [day, setDay] = useState(recurring ? String(recurring.dayOfMonth) : "1");
     const [categoryId, setCategoryId] = useState<number | null>(recurring?.categoryId ?? null);
     const [categoryOpen, setCategoryOpen] = useState(false);
-    const [tipOpen, setTipOpen] = useState(false);
 
     const groups = useMemo(() => {
         const map = new Map<string, NonNullable<typeof categories>>();
@@ -41,6 +39,12 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
         Number.isInteger(Number(day)) && Number(day) >= 1 && Number(day) <= 31 &&
         categoryId !== null;
     const saving = addRecurring.isPending || editRecurring.isPending;
+
+    const saveButton = (
+        <Button type="submit" disabled={!valid || saving}>
+            {saving ? "Saving..." : "Save"}
+        </Button>
+    );
 
     async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -131,17 +135,22 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
                             </PopoverContent>
                         </Popover>
                     </div>
-                    <Tooltip
-                        open={tipOpen && !valid}
-                        onOpenChange={setTipOpen}
-                    >
-                        <TooltipTrigger render={<span tabIndex={0} className="inline-block"/>}>
-                            <Button type="submit" disabled={!valid || saving}>
-                                {saving ? "Saving..." : "Save"}
-                            </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>All fields must be filled to save</TooltipContent>
-                    </Tooltip>
+                    {!valid ? (
+                        <Popover>
+                            <PopoverTrigger
+                                openOnHover
+                                nativeButton={false}
+                                render={<span className="inline-block" />}
+                            >
+                                {saveButton}
+                            </PopoverTrigger>
+                            <PopoverContent className="w-64 text-sm">
+                                All fields must be filled to save
+                            </PopoverContent>
+                        </Popover>
+                    ) : (
+                        saveButton
+                    )}
                 </form>
             </DialogContent>
         </Dialog>

@@ -4,18 +4,16 @@ import {useState} from "react";
 import {Dialog, DialogContent, DialogHeader, DialogTitle} from "@/components/ui/dialog.tsx";
 import styleDef from "@/utils/stylesDef.json";
 import type {Profile} from "@/utils/types.ts";
-import {Tooltip, TooltipContent, TooltipTrigger} from "@/components/ui/tooltip.tsx";
 import {UserAvatar} from "@/components/UserAvatar.tsx";
 import {useProfileStyle} from "@/hooks/useThisMonthProfile.ts";
 import {Link} from "@tanstack/react-router";
 import {Button} from "@/components/ui/button.tsx";
+import InfoTip from "@/components/InfoTip.tsx";
 
 export default function UserProfile() {
     const {data: profileData} = useProfileStyle();
     const {user, isLoaded} = useUser();
     const [expandProfile, setExpandProfile] = useState(false)
-    const [profTipOpen, setProfTipOpen] = useState(false);
-    const [tipOpen, setTipOpen] = useState(false);
     const profiles: Profile[] = styleDef;
     const profile = profiles.find((p) => p.id === profileData?.profileId);
 
@@ -40,24 +38,16 @@ export default function UserProfile() {
 
             <Show when={"signed-in"}>
                 <div className="flex items-center gap-4 py-4">
-                    <Tooltip open={profTipOpen} onOpenChange={setProfTipOpen}>
-                        <TooltipTrigger render={<span tabIndex={0} className="inline-block"/>}>
-                            <UserAvatar className="size-24"/>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            {profile.summary}
-                        </TooltipContent>
-                    </Tooltip>
-                    <Tooltip open={tipOpen} onOpenChange={setTipOpen}>
-                        <TooltipTrigger render={<span tabIndex={0} className="inline-block"/>}>
-                            <p className="text-sm text-muted-foreground flex">
-                                Spending style: {profileData?.name}
-                            </p>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            Your profile will be updated monthly, based on the previous month's expenses.
-                        </TooltipContent>
-                    </Tooltip>
+                    <InfoTip
+                        label={<><UserAvatar className="size-24"/></>}
+                        info={`${profile.summary}`}
+                    />
+                    
+                    <InfoTip
+                        label={`Spending style: ${profileData?.name ?? "TBD"}`}
+                        info="Your profile will be updated monthly, based on the previous month's expenses."
+                    />
+                    
                     <span
                         onClick={() => setExpandProfile(true)}
                         className="cursor-pointer sm:mx-8"
