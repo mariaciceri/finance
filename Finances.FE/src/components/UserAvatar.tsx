@@ -24,7 +24,7 @@ export function UserAvatar({ className }: { className?: string }) {
     }
 
     return (
-        <Avatar  className={cn(className)}>
+        <Avatar className={cn(className)}>
             <AvatarImage src={source} alt="Your spending style" />
             <AvatarFallback>?</AvatarFallback>
         </Avatar>
