@@ -20,7 +20,7 @@ function ReportBody() {
     if (isPending) return <p>Loading your report...</p>
     if (isError) return <p>Could not load your report. Try again later.</p>
 
-    if (!("totalsByMonth" in data)) {
+    if (!data || Object.keys(data.totalsByMonth ?? {}).length === 0) {
         return <p>There is not enough data for a report yet. Come back later.</p>
     }
 
@@ -28,9 +28,6 @@ function ReportBody() {
 
     return (
         <>
-            {!data || !("totalsByMonth" in data) &&
-                <p>No report to be displayed yet! Use the app a bit and then check again.</p>
-            }
             <div className="min-w-0 space-y-4">
                 <LatestMonthSummary categories={data.categories} month={latest}/>
                 <GroupPieChart categories={data.categories} month={latest}/>
