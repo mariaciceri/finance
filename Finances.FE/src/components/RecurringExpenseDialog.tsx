@@ -93,6 +93,7 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
+                        <p className="text-right text-xs text-muted-foreground">{name.length}/50</p>
                     </div>
                     <div className="space-y-2">
                         <Label htmlFor="amount">Amount</Label>
@@ -102,6 +103,7 @@ export function RecurringExpenseDialog({recurring, onClose}: Props) {
                             min="0.01"
                             step="0.01"
                             value={amount}
+                            placeholder="0.00"
                             onChange={(e) => setAmount(e.target.value)}
                         />
                     </div>

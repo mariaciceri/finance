@@ -118,7 +118,7 @@ export function AddExpenseModal({open, onOpenChange, onSave, expense}: AddExpens
                             id="expense-amount"
                             type="number"
                             inputMode="decimal"
-                            min="0"
+                            min="0.01"
                             step="0.01"
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
